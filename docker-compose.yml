@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    container_name: go_app
+    depends_on:
+      - postgres
+    env_file: .env
+    ports:
+      - "${PORT_GO_APP_PUBLISH}:${PORT_GO_APP}"
+
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:${DB_PORT}"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  pgdata:

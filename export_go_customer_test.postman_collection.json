@@ -1,0 +1,72 @@
+{
+	"info": {
+		"_postman_id": "ed3f74b8-77cd-4dfd-8e7c-3bf7701430be",
+		"name": "go_customer_test",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31327515"
+	},
+	"item": [
+		{
+			"name": "create nationality",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\": \"Palestina\",\r\n    \"code\": \"PL\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/nationality",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"nationality"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create customer",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Budi Santoso\",\r\n  \"dob\": \"1985-06-15\",\r\n  \"phone\": \"08123456789\",\r\n  \"email\": \"budi666@example.com\",\r\n  \"nationality_id\": 1,\r\n  \"families\": [\r\n    {\r\n      \"name\": \"Ani Santoso\",\r\n      \"dob\": \"1987-02-20\",\r\n      \"relation\": \"Istri\"\r\n    },\r\n    {\r\n      \"name\": \"Riko Santoso\",\r\n      \"dob\": \"2010-09-10\",\r\n      \"relation\": \"Anak\"\r\n    }\r\n  ]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/customers",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"customers"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

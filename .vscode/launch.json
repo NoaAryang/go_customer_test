@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "App - Main",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/main.go",
+      "cwd": "${workspaceFolder}"
+    },
+  ],
+  "compounds": [
+    {
+      "name": "Run All Services",
+      "configurations": ["App - Main"]
+    }
+  ]
+}

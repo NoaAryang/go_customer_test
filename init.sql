@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS nationality (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    code VARCHAR(2) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS customer (
+    id SERIAL PRIMARY KEY,
+    nationality_id INT NOT NULL REFERENCES nationality(id) ON DELETE RESTRICT,
+    name VARCHAR(50) NOT NULL,
+    dob DATE NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    email VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS customer_family (
+    id SERIAL PRIMARY KEY, 
+    customer_id INT NOT NULL REFERENCES customer(id) ON DELETE CASCADE,
+    name VARCHAR(50) NOT NULL,
+    dob DATE NOT NULL,
+    relation VARCHAR(50) NOT NULL
+);
